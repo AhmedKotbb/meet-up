@@ -1,4 +1,6 @@
-import { MessageSquare, Monitor, User, Video } from 'lucide-react'
+// Live chat is out of scope in the current PRDs.
+// import { MessageSquare } from 'lucide-react'
+import { Monitor, User, Video } from 'lucide-react'
 import { useNavigate } from 'react-router-dom'
 import { Button, SiteHeader } from '../components'
 import { cn } from '../lib/cn'
@@ -13,7 +15,8 @@ const previewTiles = [
 const features = [
   { icon: Video, label: 'HD video calls' },
   { icon: Monitor, label: 'Screen sharing' },
-  { icon: MessageSquare, label: 'Live chat' },
+  // Live chat is out of scope in the current PRDs.
+  // { icon: MessageSquare, label: 'Live chat' },
 ] as const
 
 export function HomePage() {
@@ -24,19 +27,22 @@ export function HomePage() {
       <SiteHeader />
 
       <main className="mx-auto flex w-full max-w-6xl flex-1 flex-col px-4 py-6 sm:px-6">
-        <section className="grid items-center gap-8 lg:grid-cols-2 lg:gap-12">
+        <section className="grid items-center gap-8 md:grid-cols-2 md:gap-10 lg:gap-12">
           <div className="flex max-w-xl flex-col gap-5">
-            <h1 className="text-4xl font-semibold tracking-tight text-text sm:text-[2.5rem] lg:text-[2.75rem] lg:leading-tight">
+            <h1 className="text-[2rem] font-semibold tracking-tight text-text sm:text-4xl lg:text-[2.75rem] lg:leading-tight">
               Face to face, in one click
             </h1>
             <p className="text-base font-normal text-text-muted sm:text-lg">
               Start a video call and share the link.
             </p>
-            <div className="flex flex-wrap gap-3">
-              <Button size="lg">New meeting</Button>
+            <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+              <Button size="lg" className="w-full sm:w-auto">
+                New meeting
+              </Button>
               <Button
                 variant="ghost"
                 size="lg"
+                className="w-full sm:w-auto"
                 onClick={() => navigate('/join')}
               >
                 Join with code
@@ -46,7 +52,7 @@ export function HomePage() {
 
           <div
             aria-hidden="true"
-            className="grid grid-cols-2 gap-3"
+            className="grid grid-cols-2 gap-2 sm:gap-3"
           >
             {previewTiles.map((tile) => (
               <div
@@ -68,7 +74,7 @@ export function HomePage() {
           </div>
         </section>
 
-        <section className="mt-8 grid grid-cols-3 gap-4 sm:gap-8">
+        <section className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-8">
           {features.map((feature) => (
             <div
               key={feature.label}
