@@ -31,15 +31,15 @@ export function ThemeToggle() {
       </span>
       <span
         className={cn(
-          'relative h-8 w-14 rounded-full border border-border transition-colors',
+          'inline-flex h-8 w-14 shrink-0 items-center rounded-full border border-border px-0.5 transition-colors',
           'bg-[color-mix(in_srgb,var(--primary)_18%,var(--surface))]',
           'hover:bg-[color-mix(in_srgb,var(--primary)_26%,var(--surface))]',
         )}
       >
         <span
           className={cn(
-            'absolute top-0.5 flex size-7 items-center justify-center rounded-full bg-primary text-on-primary transition-transform',
-            isDark ? 'translate-x-6' : 'translate-x-0.5',
+            'flex size-7 items-center justify-center rounded-full bg-primary text-on-primary transition-transform',
+            isDark && 'translate-x-5.5',
           )}
         >
           {isDark ? (
