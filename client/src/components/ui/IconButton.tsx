@@ -14,11 +14,16 @@ type IconButtonProps = Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'children'>
 }
 
 const variantClass: Record<ButtonVariant, string> = {
-  primary: 'bg-primary text-ink',
-  accent: 'bg-accent text-ink',
-  success: 'bg-success text-ink',
-  danger: 'bg-danger text-ink',
-  ghost: 'bg-bg text-ink',
+  primary:
+    'border-transparent bg-primary text-on-primary hover:bg-[color-mix(in_srgb,var(--primary)_88%,var(--text))] active:bg-[color-mix(in_srgb,var(--primary)_76%,var(--text))]',
+  accent:
+    'border-border bg-bg text-text hover:bg-surface active:bg-[color-mix(in_srgb,var(--surface)_82%,var(--text))]',
+  success:
+    'border-border bg-bg text-text hover:bg-surface active:bg-[color-mix(in_srgb,var(--surface)_82%,var(--text))]',
+  danger:
+    'border-transparent bg-danger text-on-danger hover:bg-[color-mix(in_srgb,var(--danger)_88%,var(--text))] active:bg-[color-mix(in_srgb,var(--danger)_76%,var(--text))]',
+  ghost:
+    'border-border bg-bg text-text hover:bg-surface active:bg-[color-mix(in_srgb,var(--surface)_82%,var(--text))]',
 }
 
 export function IconButton({
@@ -38,17 +43,21 @@ export function IconButton({
       aria-label={label}
       aria-pressed={pressed}
       title={label}
+      data-theme={tone === 'call' ? 'dark' : undefined}
       className={cn(
-        'inline-flex items-center justify-center border-[3px] font-bold shadow-brutal brutal-press',
-        'disabled:cursor-not-allowed disabled:opacity-50 disabled:shadow-brutal-sm',
-        tone === 'call' ? 'border-bg' : 'border-ink',
+        'inline-flex items-center justify-center rounded-[8px] border font-medium transition-colors',
+        'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary',
+        'disabled:cursor-not-allowed disabled:opacity-50',
         variantClass[variant],
-        size === 'lg' ? 'size-14' : 'size-12',
+        pressed && variant !== 'danger' && variant !== 'primary'
+          ? 'bg-surface'
+          : null,
+        size === 'lg' ? 'size-12' : 'size-11',
         className,
       )}
       {...props}
     >
-      <Icon aria-hidden="true" size={size === 'lg' ? 24 : 20} strokeWidth={2.5} />
+      <Icon aria-hidden="true" size={size === 'lg' ? 22 : 20} strokeWidth={2} />
     </button>
   )
 }

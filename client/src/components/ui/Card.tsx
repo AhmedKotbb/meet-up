@@ -17,17 +17,15 @@ export function Card({
 }: CardProps) {
   return (
     <section
+      data-theme={tone === 'call' ? 'dark' : undefined}
       className={cn(
-        'border-[3px] p-4 shadow-brutal',
-        tone === 'call'
-          ? 'border-bg bg-call-bg text-bg'
-          : 'border-ink bg-white text-ink',
+        'rounded-[12px] border border-border bg-bg p-5 text-text',
         className,
       )}
       {...props}
     >
       {title ? (
-        <h2 className="mb-3 text-lg font-bold uppercase tracking-wide">{title}</h2>
+        <h2 className="mb-4 text-lg font-medium text-text">{title}</h2>
       ) : null}
       {children}
     </section>

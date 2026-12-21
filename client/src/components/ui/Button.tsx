@@ -15,17 +15,22 @@ type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
 }
 
 const variantClass: Record<ButtonVariant, string> = {
-  primary: 'bg-primary text-ink',
-  accent: 'bg-accent text-ink',
-  success: 'bg-success text-ink',
-  danger: 'bg-danger text-ink',
-  ghost: 'bg-bg text-ink',
+  primary:
+    'border-transparent bg-primary text-on-primary hover:bg-[color-mix(in_srgb,var(--primary)_88%,var(--text))] active:bg-[color-mix(in_srgb,var(--primary)_76%,var(--text))]',
+  accent:
+    'border-border bg-bg text-text hover:bg-surface active:bg-[color-mix(in_srgb,var(--surface)_82%,var(--text))]',
+  success:
+    'border-border bg-bg text-text hover:bg-surface active:bg-[color-mix(in_srgb,var(--surface)_82%,var(--text))]',
+  danger:
+    'border-transparent bg-danger text-on-danger hover:bg-[color-mix(in_srgb,var(--danger)_88%,var(--text))] active:bg-[color-mix(in_srgb,var(--danger)_76%,var(--text))]',
+  ghost:
+    'border-border bg-bg text-text hover:bg-surface active:bg-[color-mix(in_srgb,var(--surface)_82%,var(--text))]',
 }
 
 const sizeClass: Record<ButtonSize, string> = {
-  sm: 'min-h-10 px-3 text-sm',
-  md: 'min-h-12 px-4 text-base',
-  lg: 'min-h-14 px-5 text-lg',
+  sm: 'min-h-10 px-3.5 text-sm',
+  md: 'min-h-11 px-4 text-sm',
+  lg: 'min-h-12 px-5 text-base',
 }
 
 export function Button({
@@ -47,15 +52,16 @@ export function Button({
       disabled={isDisabled}
       aria-busy={loading || undefined}
       className={cn(
-        'inline-flex items-center justify-center gap-2 border-[3px] border-ink font-bold shadow-brutal brutal-press',
-        'disabled:cursor-not-allowed disabled:opacity-50 disabled:shadow-brutal-sm disabled:hover:translate-none',
+        'inline-flex items-center justify-center gap-2 rounded-[8px] border font-medium transition-colors',
+        'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary',
+        'disabled:cursor-not-allowed disabled:opacity-50',
         variantClass[variant],
         sizeClass[size],
         className,
       )}
       {...props}
     >
-      {loading ? <Spinner size="sm" /> : Icon ? <Icon aria-hidden="true" size={18} strokeWidth={2.5} /> : null}
+      {loading ? <Spinner size="sm" /> : Icon ? <Icon aria-hidden="true" size={18} strokeWidth={2} /> : null}
       {children}
     </button>
   )

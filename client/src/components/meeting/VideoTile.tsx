@@ -1,7 +1,6 @@
-import { MicOff, VideoOff } from 'lucide-react'
+import { User } from 'lucide-react'
 import { cn } from '../../lib/cn'
 import { useMediaStream } from '../../lib/useMediaStream'
-import { Avatar } from '../ui/Avatar'
 import { Badge } from '../ui/Badge'
 import type { SurfaceTone } from '../ui/tone'
 
@@ -31,9 +30,10 @@ export function VideoTile({
 
   return (
     <article
+      data-theme={tone === 'call' ? 'dark' : undefined}
       className={cn(
-        'relative flex aspect-video min-h-40 overflow-hidden border-[3px] shadow-brutal',
-        tone === 'call' ? 'border-bg bg-black text-bg' : 'border-ink bg-ink text-bg',
+        'relative flex aspect-video min-h-40 overflow-hidden rounded-[12px] border bg-surface text-text',
+        local ? 'border-primary' : 'border-border',
         className,
       )}
     >
@@ -46,26 +46,21 @@ export function VideoTile({
           className="h-full w-full object-cover"
         />
       ) : (
-        <div className="flex h-full w-full items-center justify-center bg-call-bg">
-          <Avatar name={displayName} size="lg" />
+        <div className="flex h-full w-full items-center justify-center bg-surface">
+          <User
+            aria-hidden="true"
+            className="text-text-muted"
+            size={36}
+            strokeWidth={1.75}
+          />
         </div>
       )}
       <div className="absolute inset-x-2 bottom-2 flex flex-wrap items-center gap-2">
-        <Badge variant="accent">{local ? `${displayName} (you)` : displayName}</Badge>
-        {!micOn ? (
-          <Badge variant="danger">
-            <MicOff aria-hidden="true" className="mr-1" size={12} strokeWidth={2.5} />
-            Muted
-          </Badge>
-        ) : null}
-        {!cameraOn ? (
-          <Badge variant="neutral">
-            <VideoOff aria-hidden="true" className="mr-1" size={12} strokeWidth={2.5} />
-            Camera off
-          </Badge>
-        ) : null}
+        <Badge variant="neutral">{local ? `${displayName} (you)` : displayName}</Badge>
+        {!micOn ? <Badge variant="neutral">Muted</Badge> : null}
+        {!cameraOn ? <Badge variant="neutral">Camera off</Badge> : null}
         {cameraOn && !stream ? <Badge variant="primary">Camera on</Badge> : null}
-        {sharingScreen ? <Badge variant="success">Sharing</Badge> : null}
+        {sharingScreen ? <Badge variant="accent">Sharing</Badge> : null}
       </div>
     </article>
   )

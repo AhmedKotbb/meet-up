@@ -39,15 +39,16 @@ export function CallControls({
 }: CallControlsProps) {
   return (
     <div
+      data-theme="dark"
       className={cn(
-        'flex flex-wrap items-center justify-center gap-3 border-[3px] border-bg bg-call-bg p-3 shadow-brutal',
+        'flex flex-wrap items-center justify-center gap-3 rounded-[12px] border border-border bg-surface p-3',
         className,
       )}
     >
       <IconButton
         icon={micOn ? Mic : MicOff}
         label={micOn ? 'Mute microphone' : 'Unmute microphone'}
-        variant={micOn ? 'success' : 'danger'}
+        variant="ghost"
         pressed={!micOn}
         tone="call"
         size="lg"
@@ -57,7 +58,7 @@ export function CallControls({
       <IconButton
         icon={cameraOn ? Video : VideoOff}
         label={cameraOn ? 'Turn camera off' : 'Turn camera on'}
-        variant={cameraOn ? 'success' : 'danger'}
+        variant="ghost"
         pressed={!cameraOn}
         tone="call"
         size="lg"
@@ -67,7 +68,7 @@ export function CallControls({
       <IconButton
         icon={MonitorUp}
         label={sharingScreen ? 'Stop screen share' : 'Share screen'}
-        variant={sharingScreen ? 'success' : 'primary'}
+        variant={sharingScreen ? 'primary' : 'ghost'}
         pressed={sharingScreen}
         tone="call"
         size="lg"
@@ -76,7 +77,7 @@ export function CallControls({
       <IconButton
         icon={Copy}
         label="Copy meeting link"
-        variant="accent"
+        variant="ghost"
         tone="call"
         size="lg"
         onClick={onCopyLink}

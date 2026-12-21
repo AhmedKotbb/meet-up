@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
 import { cn } from '../../lib/cn'
+import { ThemeToggle } from './ThemeToggle'
 import type { SurfaceTone } from './tone'
 
 type AppShellProps = {
@@ -19,20 +20,15 @@ export function AppShell({
 }: AppShellProps) {
   return (
     <div
-      className={cn(
-        'flex min-h-svh flex-col',
-        tone === 'call' ? 'bg-call-bg text-bg' : 'bg-bg text-ink',
-        className,
-      )}
+      data-theme={tone === 'call' ? 'dark' : undefined}
+      className={cn('flex min-h-svh flex-col bg-bg text-text', className)}
     >
-      <header
-        className={cn(
-          'flex items-center justify-between gap-4 border-b-[3px] px-4 py-3 sm:px-6',
-          tone === 'call' ? 'border-bg' : 'border-ink',
-        )}
-      >
-        <p className="text-xl font-bold uppercase tracking-wide">{title}</p>
-        {actions ? <div className="flex items-center gap-2">{actions}</div> : null}
+      <header className="flex items-center justify-between gap-4 px-4 py-4 sm:px-6">
+        <p className="text-lg font-medium text-text">{title}</p>
+        <div className="flex items-center gap-3">
+          {actions}
+          {tone === 'call' ? null : <ThemeToggle />}
+        </div>
       </header>
       <main className="mx-auto flex w-full max-w-6xl flex-1 flex-col px-4 py-6 sm:px-6">
         {children}

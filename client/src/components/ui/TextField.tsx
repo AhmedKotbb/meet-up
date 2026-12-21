@@ -24,7 +24,7 @@ export function TextField({
 
   return (
     <div className="flex w-full flex-col gap-2">
-      <label htmlFor={inputId} className="text-sm font-bold uppercase tracking-wide">
+      <label htmlFor={inputId} className="text-sm font-medium text-text">
         {label}
       </label>
       <input
@@ -33,19 +33,22 @@ export function TextField({
         aria-invalid={error ? true : undefined}
         aria-describedby={describedBy}
         className={cn(
-          'min-h-12 w-full border-[3px] border-ink bg-white px-3 font-medium text-ink shadow-brutal-sm',
-          'placeholder:text-ink/50 disabled:cursor-not-allowed disabled:bg-bg disabled:opacity-60',
-          error && 'bg-danger/20',
+          'min-h-11 w-full rounded-[8px] border bg-bg px-3 font-normal text-text transition-colors',
+          'placeholder:text-text-muted',
+          'hover:border-[color-mix(in_srgb,var(--border)_55%,var(--text))]',
+          'focus-visible:border-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary',
+          'disabled:cursor-not-allowed disabled:bg-surface disabled:text-text-muted disabled:opacity-70',
+          error ? 'border-danger' : 'border-border',
           className,
         )}
         {...props}
       />
       {error ? (
-        <p id={errorId} className="text-sm font-bold text-ink">
+        <p id={errorId} className="text-sm font-medium text-danger">
           {error}
         </p>
       ) : helperText ? (
-        <p id={helperId} className="text-sm font-medium text-ink/80">
+        <p id={helperId} className="text-sm font-normal text-text-muted">
           {helperText}
         </p>
       ) : null}

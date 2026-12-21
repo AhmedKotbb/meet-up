@@ -38,14 +38,11 @@ export function CopyField({
   }
 
   return (
-    <div className={cn('flex w-full flex-col gap-2', className)}>
-      <label
-        htmlFor={inputId}
-        className={cn(
-          'text-sm font-bold uppercase tracking-wide',
-          tone === 'call' ? 'text-bg' : 'text-ink',
-        )}
-      >
+    <div
+      data-theme={tone === 'call' ? 'dark' : undefined}
+      className={cn('flex w-full flex-col gap-2', className)}
+    >
+      <label htmlFor={inputId} className="text-sm font-medium text-text">
         {label}
       </label>
       <div className="flex items-stretch gap-2">
@@ -54,30 +51,19 @@ export function CopyField({
           id={inputId}
           readOnly
           value={value}
-          className={cn(
-            'min-h-12 min-w-0 flex-1 border-[3px] px-3 font-medium shadow-brutal-sm',
-            tone === 'call'
-              ? 'border-bg bg-call-bg text-bg'
-              : 'border-ink bg-white text-ink',
-          )}
+          className="min-h-11 min-w-0 flex-1 rounded-[8px] border border-border bg-bg px-3 font-normal text-text"
         />
         <IconButton
           icon={copied ? Check : Copy}
           label={copied ? `${label} copied` : `Copy ${label}`}
-          variant={copied ? 'success' : 'accent'}
+          variant={copied ? 'primary' : 'ghost'}
           tone={tone}
           onClick={() => {
             void handleCopy()
           }}
         />
       </div>
-      <p
-        aria-live="polite"
-        className={cn(
-          'min-h-5 text-sm font-bold',
-          tone === 'call' ? 'text-bg' : 'text-ink',
-        )}
-      >
+      <p aria-live="polite" className="min-h-5 text-sm font-medium text-text-muted">
         {copied ? 'Copied' : copyFailed ? 'Copy failed' : ''}
       </p>
     </div>

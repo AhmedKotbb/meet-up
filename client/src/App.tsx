@@ -53,12 +53,12 @@ function App() {
     >
       <div className="flex flex-col gap-8">
         <section className="flex flex-col gap-3">
-          <h1 className="text-3xl font-bold uppercase tracking-wide">
+          <h1 className="text-3xl font-medium text-text">
             Component gallery
           </h1>
-          <p className="max-w-2xl font-medium">
-            Temporary preview of the neo-brutalist kit. Screens will use these
-            pieces later.
+          <p className="max-w-2xl font-normal text-text-muted">
+            Temporary preview of the shared kit. Screens will use these pieces
+            later.
           </p>
         </section>
 
@@ -159,8 +159,11 @@ function App() {
           </div>
         </Card>
 
-        <section className="flex flex-col gap-4 border-[3px] border-ink bg-call-bg p-4 text-bg shadow-brutal">
-          <h2 className="text-lg font-bold uppercase tracking-wide">
+        <section
+          data-theme="dark"
+          className="flex flex-col gap-4 rounded-[12px] border border-border bg-bg p-5 text-text"
+        >
+          <h2 className="text-lg font-medium text-text">
             Call widgets
           </h2>
           <div className="grid gap-4 lg:grid-cols-2">
@@ -202,7 +205,9 @@ function App() {
             }}
           />
           {copiedFromControls ? (
-            <p className="text-center text-sm font-bold">Meeting link copied</p>
+            <p className="text-center text-sm font-medium text-text-muted">
+              Meeting link copied
+            </p>
           ) : null}
         </section>
       </div>

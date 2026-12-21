@@ -7,9 +7,9 @@ type SpinnerProps = {
 }
 
 const sizeClass = {
-  sm: 'size-4 border-[3px]',
-  md: 'size-6 border-[3px]',
-  lg: 'size-8 border-4',
+  sm: 'size-4 border-2',
+  md: 'size-6 border-2',
+  lg: 'size-8 border-2',
 } as const
 
 export function Spinner({
@@ -22,7 +22,7 @@ export function Spinner({
       role="status"
       aria-label={label}
       className={cn(
-        'inline-block animate-spin border-ink border-r-accent bg-bg',
+        'inline-block animate-spin rounded-full border-border border-t-primary bg-transparent',
         sizeClass[size],
         className,
       )}

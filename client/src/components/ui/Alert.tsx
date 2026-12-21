@@ -21,15 +21,23 @@ export function Alert({
     <div
       role={variant === 'error' ? 'alert' : 'status'}
       className={cn(
-        'flex items-start gap-3 border-[3px] border-ink p-3 font-medium text-ink shadow-brutal-sm',
-        variant === 'error' ? 'bg-danger' : 'bg-primary',
+        'flex items-start gap-3 rounded-[12px] border bg-surface p-4 font-normal text-text',
+        variant === 'error' ? 'border-danger' : 'border-border',
         className,
       )}
     >
-      <Icon aria-hidden="true" className="mt-0.5 shrink-0" size={20} strokeWidth={2.5} />
+      <Icon
+        aria-hidden="true"
+        className={cn(
+          'mt-0.5 shrink-0',
+          variant === 'error' ? 'text-danger' : 'text-primary',
+        )}
+        size={20}
+        strokeWidth={2}
+      />
       <div className="flex flex-col gap-1">
-        {title ? <p className="font-bold uppercase tracking-wide">{title}</p> : null}
-        <div>{children}</div>
+        {title ? <p className="font-medium text-text">{title}</p> : null}
+        <div className="text-sm text-text-muted">{children}</div>
       </div>
     </div>
   )

@@ -16,7 +16,10 @@ export function MeetingIdentity({
   className,
 }: MeetingIdentityProps) {
   return (
-    <div className={cn('flex w-full flex-col gap-4', className)}>
+    <div
+      data-theme={tone === 'call' ? 'dark' : undefined}
+      className={cn('flex w-full flex-col gap-4', className)}
+    >
       <CopyField label="Meeting link" value={meetingUrl} tone={tone} />
       <CopyField label="Meeting ID" value={meetingId} tone={tone} />
     </div>

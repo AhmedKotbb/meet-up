@@ -10,11 +10,11 @@ type BadgeProps = {
 }
 
 const variantClass: Record<BadgeVariant, string> = {
-  neutral: 'bg-bg text-ink',
-  primary: 'bg-primary text-ink',
-  accent: 'bg-accent text-ink',
-  success: 'bg-success text-ink',
-  danger: 'bg-danger text-ink',
+  neutral: 'border-border bg-surface text-text-muted',
+  primary: 'border-transparent bg-primary text-on-primary',
+  accent: 'border-border bg-bg text-text',
+  success: 'border-border bg-bg text-text',
+  danger: 'border-transparent bg-danger text-on-danger',
 }
 
 export function Badge({
@@ -25,7 +25,7 @@ export function Badge({
   return (
     <span
       className={cn(
-        'inline-flex items-center border-[3px] border-ink px-2 py-0.5 text-xs font-bold uppercase tracking-wide',
+        'inline-flex items-center rounded-[8px] border px-2 py-0.5 text-xs font-medium',
         variantClass[variant],
         className,
       )}

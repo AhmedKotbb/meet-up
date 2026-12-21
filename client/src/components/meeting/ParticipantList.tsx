@@ -15,19 +15,17 @@ export function ParticipantRow({
 }: ParticipantRowProps) {
   return (
     <li
-      className={cn(
-        'flex items-center justify-between gap-3 border-[3px] px-3 py-2 shadow-brutal-sm',
-        tone === 'call' ? 'border-bg bg-call-bg text-bg' : 'border-ink bg-white text-ink',
-      )}
+      data-theme={tone === 'call' ? 'dark' : undefined}
+      className="flex items-center justify-between gap-3 rounded-[12px] border border-border bg-surface px-3 py-2 text-text"
     >
       <div className="flex min-w-0 items-center gap-3">
         <Avatar name={participant.displayName} size="sm" />
-        <p className="truncate font-bold">{participant.displayName}</p>
+        <p className="truncate font-medium">{participant.displayName}</p>
       </div>
       <div className="flex flex-wrap justify-end gap-2">
-        {!participant.micOn ? <Badge variant="danger">Muted</Badge> : null}
+        {!participant.micOn ? <Badge variant="neutral">Muted</Badge> : null}
         {!participant.cameraOn ? <Badge variant="neutral">Camera off</Badge> : null}
-        {participant.sharingScreen ? <Badge variant="success">Sharing</Badge> : null}
+        {participant.sharingScreen ? <Badge variant="accent">Sharing</Badge> : null}
       </div>
     </li>
   )
@@ -45,19 +43,15 @@ export function ParticipantList({
   className,
 }: ParticipantListProps) {
   return (
-    <section className={cn('flex flex-col gap-3', className)}>
-      <h2
-        className={cn(
-          'text-sm font-bold uppercase tracking-wide',
-          tone === 'call' ? 'text-bg' : 'text-ink',
-        )}
-      >
+    <section
+      data-theme={tone === 'call' ? 'dark' : undefined}
+      className={cn('flex flex-col gap-3 text-text', className)}
+    >
+      <h2 className="text-sm font-medium text-text-muted">
         In the meeting ({participants.length.toString()})
       </h2>
       {participants.length === 0 ? (
-        <p className={cn('font-medium', tone === 'call' ? 'text-bg' : 'text-ink')}>
-          No one is in the call yet.
-        </p>
+        <p className="font-normal text-text-muted">No one is in the call yet.</p>
       ) : (
         <ul className="flex flex-col gap-2">
           {participants.map((participant) => (

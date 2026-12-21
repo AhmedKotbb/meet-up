@@ -25,12 +25,15 @@ export function DeviceToggle({
   className,
 }: DeviceToggleProps) {
   return (
-    <div className={cn('flex flex-col gap-3', className)}>
+    <div
+      data-theme={tone === 'call' ? 'dark' : undefined}
+      className={cn('flex flex-col gap-3', className)}
+    >
       <div className="flex items-center gap-3">
         <IconButton
           icon={micOn ? Mic : MicOff}
           label={micOn ? 'Mute microphone' : 'Unmute microphone'}
-          variant={micOn ? 'success' : 'danger'}
+          variant="ghost"
           pressed={!micOn}
           tone={tone}
           disabled={micDenied}
@@ -39,7 +42,7 @@ export function DeviceToggle({
         <IconButton
           icon={cameraOn ? Video : VideoOff}
           label={cameraOn ? 'Turn camera off' : 'Turn camera on'}
-          variant={cameraOn ? 'success' : 'danger'}
+          variant="ghost"
           pressed={!cameraOn}
           tone={tone}
           disabled={cameraDenied}
@@ -47,12 +50,7 @@ export function DeviceToggle({
         />
       </div>
       {micDenied || cameraDenied ? (
-        <p
-          className={cn(
-            'text-sm font-bold',
-            tone === 'call' ? 'text-bg' : 'text-ink',
-          )}
-        >
+        <p className="text-sm font-medium text-danger">
           {micDenied && cameraDenied
             ? 'Microphone and camera permission denied. You can still join with both off.'
             : micDenied

@@ -8,8 +8,8 @@ type AvatarProps = {
 
 const sizeClass = {
   sm: 'size-10 text-sm',
-  md: 'size-14 text-lg',
-  lg: 'size-20 text-2xl',
+  md: 'size-14 text-base',
+  lg: 'size-16 text-lg',
 } as const
 
 function initialsFromName(name: string) {
@@ -24,7 +24,7 @@ export function Avatar({ name, size = 'md', className }: AvatarProps) {
     <span
       aria-hidden="true"
       className={cn(
-        'inline-flex items-center justify-center border-[3px] border-ink bg-accent font-bold text-ink shadow-brutal-sm',
+        'inline-flex items-center justify-center rounded-full border border-border bg-surface font-medium text-text-muted',
         sizeClass[size],
         className,
       )}
