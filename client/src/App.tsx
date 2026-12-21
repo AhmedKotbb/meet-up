@@ -1,121 +1,212 @@
 import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import './App.css'
+import { Plus } from 'lucide-react'
+import {
+  Alert,
+  AppShell,
+  Avatar,
+  Badge,
+  Button,
+  CallControls,
+  Card,
+  CopyField,
+  DeviceToggle,
+  IconButton,
+  MediaPreview,
+  MeetingIdentity,
+  ParticipantList,
+  ScreenShareStage,
+  Spinner,
+  TextField,
+  VideoTile,
+} from './components'
+import type { MeetingParticipant } from './components'
+
+const sampleParticipants: MeetingParticipant[] = [
+  {
+    guestId: '1',
+    displayName: 'Ahmed',
+    cameraOn: false,
+    micOn: false,
+    sharingScreen: false,
+  },
+  {
+    guestId: '2',
+    displayName: 'Samira Nour',
+    cameraOn: true,
+    micOn: true,
+    sharingScreen: true,
+  },
+]
 
 function App() {
-  const [count, setCount] = useState(0)
+  const [joinValue, setJoinValue] = useState('not-a-meeting')
+  const [displayName, setDisplayName] = useState('')
+  const [cameraOn, setCameraOn] = useState(false)
+  const [micOn, setMicOn] = useState(false)
+  const [sharingScreen, setSharingScreen] = useState(false)
+  const [copiedFromControls, setCopiedFromControls] = useState(false)
 
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.tsx</code> and save to test <code>HMR</code>
+    <AppShell
+      title="Meet Up kit"
+      actions={<Badge variant="accent">Gallery</Badge>}
+    >
+      <div className="flex flex-col gap-8">
+        <section className="flex flex-col gap-3">
+          <h1 className="text-3xl font-bold uppercase tracking-wide">
+            Component gallery
+          </h1>
+          <p className="max-w-2xl font-medium">
+            Temporary preview of the neo-brutalist kit. Screens will use these
+            pieces later.
           </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
+        </section>
 
-      <div className="ticks"></div>
+        <Card title="Buttons">
+          <div className="flex flex-wrap gap-3">
+            <Button variant="primary">Primary</Button>
+            <Button variant="accent">Accent</Button>
+            <Button variant="success">Success</Button>
+            <Button variant="danger">Danger</Button>
+            <Button variant="ghost">Ghost</Button>
+            <Button variant="primary" icon={Plus}>
+              With icon
+            </Button>
+            <Button variant="primary" loading>
+              Loading
+            </Button>
+            <Button variant="primary" disabled>
+              Disabled
+            </Button>
+            <Button size="sm">Small</Button>
+            <Button size="lg">Large</Button>
+          </div>
+        </Card>
 
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
+        <Card title="Icon buttons">
+          <div className="flex flex-wrap gap-3">
+            <IconButton icon={Plus} label="Add" variant="primary" />
+            <IconButton icon={Plus} label="Add accent" variant="accent" />
+            <IconButton icon={Plus} label="Disabled add" disabled />
+          </div>
+        </Card>
 
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
+        <Card title="Fields">
+          <div className="grid gap-4 md:grid-cols-2">
+            <TextField
+              label="Meeting link or ID"
+              placeholder="Paste a meeting link or ID"
+              value={joinValue}
+              onChange={(event) => setJoinValue(event.target.value)}
+              error="This meeting link or ID cannot be used."
+            />
+            <TextField
+              label="Display name"
+              placeholder="Your name"
+              helperText="Required before joining the call. 1 to 50 characters."
+              value={displayName}
+              onChange={(event) => setDisplayName(event.target.value)}
+            />
+            <TextField label="Disabled field" value="Locked" disabled readOnly />
+            <CopyField
+              label="Meeting link"
+              value="https://meet.example/meet/11111111-1111-4111-8111-111111111111"
+            />
+          </div>
+        </Card>
+
+        <div className="grid gap-4 md:grid-cols-2">
+          <Alert variant="error" title="Join failed">
+            This meeting is closed, expired, invalid, or unknown.
+          </Alert>
+          <Alert variant="info" title="Lobby">
+            Camera starts off. Microphone starts muted.
+          </Alert>
+        </div>
+
+        <Card title="Badges, avatar, spinner">
+          <div className="flex flex-wrap items-center gap-3">
+            <Badge>Neutral</Badge>
+            <Badge variant="primary">Primary</Badge>
+            <Badge variant="accent">Accent</Badge>
+            <Badge variant="success">Sharing</Badge>
+            <Badge variant="danger">Muted</Badge>
+            <Avatar name="Ahmed" />
+            <Avatar name="Samira Nour" size="lg" />
+            <Spinner />
+          </div>
+        </Card>
+
+        <Card title="Lobby widgets">
+          <div className="grid gap-4 lg:grid-cols-2">
+            <MediaPreview
+              displayName={displayName || 'Guest'}
+              cameraOn={cameraOn}
+            />
+            <div className="flex flex-col gap-4">
+              <DeviceToggle
+                cameraOn={cameraOn}
+                micOn={micOn}
+                onCameraToggle={() => setCameraOn((value) => !value)}
+                onMicToggle={() => setMicOn((value) => !value)}
+              />
+              <DeviceToggle cameraOn={false} micOn={false} cameraDenied micDenied />
+              <MeetingIdentity
+                meetingUrl="https://meet.example/meet/11111111-1111-4111-8111-111111111111"
+                meetingId="11111111-1111-4111-8111-111111111111"
+              />
+            </div>
+          </div>
+        </Card>
+
+        <section className="flex flex-col gap-4 border-[3px] border-ink bg-call-bg p-4 text-bg shadow-brutal">
+          <h2 className="text-lg font-bold uppercase tracking-wide">
+            Call widgets
+          </h2>
+          <div className="grid gap-4 lg:grid-cols-2">
+            <VideoTile
+              displayName={displayName || 'Ahmed'}
+              cameraOn={cameraOn}
+              micOn={micOn}
+              local
+            />
+            <VideoTile
+              displayName="Samira Nour"
+              cameraOn={false}
+              micOn
+              sharingScreen
+            />
+          </div>
+          <ScreenShareStage
+            sharerName="Samira Nour"
+            className="min-h-56"
+          />
+          <ParticipantList participants={sampleParticipants} tone="call" />
+          <MeetingIdentity
+            tone="call"
+            meetingUrl="https://meet.example/meet/11111111-1111-4111-8111-111111111111"
+            meetingId="11111111-1111-4111-8111-111111111111"
+          />
+          <CallControls
+            micOn={micOn}
+            cameraOn={cameraOn}
+            sharingScreen={sharingScreen}
+            onMicToggle={() => setMicOn((value) => !value)}
+            onCameraToggle={() => setCameraOn((value) => !value)}
+            onScreenShareToggle={() => setSharingScreen((value) => !value)}
+            onCopyLink={() => {
+              void navigator.clipboard.writeText(
+                'https://meet.example/meet/11111111-1111-4111-8111-111111111111',
+              )
+              setCopiedFromControls(true)
+            }}
+          />
+          {copiedFromControls ? (
+            <p className="text-center text-sm font-bold">Meeting link copied</p>
+          ) : null}
+        </section>
+      </div>
+    </AppShell>
   )
 }
 
