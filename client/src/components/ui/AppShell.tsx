@@ -13,7 +13,7 @@ type AppShellProps = {
 
 export function AppShell({
   tone = 'page',
-  title = 'Meet Up',
+  title = 'MeetUp',
   actions,
   children,
   className,
