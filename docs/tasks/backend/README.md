@@ -29,7 +29,7 @@ Client screens are out of scope here. Verify with `curl` and a Socket.IO client.
 | --- | --- | --- |
 | 01 | [Load backend configuration](./01-load-backend-config.md) | Done |
 | 02 | [Run MongoDB and coturn locally](./02-run-mongodb-and-coturn.md) | Done |
-| 03 | [Connect the server to MongoDB](./03-connect-mongodb.md) | Ready |
+| 03 | [Connect the server to MongoDB](./03-connect-mongodb.md) | Done |
 | 04 | [Restrict CORS to the client origin](./04-restrict-cors-to-client-url.md) | Ready |
 | 05 | [Create a guest session](./05-create-guest-session.md) | Ready |
 | 06 | [Require a known guest ID on REST](./06-require-guest-id-on-rest.md) | Ready |
