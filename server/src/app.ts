@@ -1,13 +1,13 @@
 import express, { Application } from "express";
 import helmet from "helmet";
 import cors from "cors";
-import { HealthRoutes } from "./routes/health.routes";
 import { errorHandler, errorNotFoundHandler } from "./middlewares/error-handler";
+import { MainRouter } from "./routes";
 
 
 export class App {
   public app: Application;
-  private healthRoutes: HealthRoutes = new HealthRoutes();
+  private mainRouter: MainRouter = new MainRouter();
 
   constructor() {
     this.app = express();
@@ -23,7 +23,7 @@ export class App {
   }
 
   private initializeRoutes(): void {
-    this.app.use("/api/health", this.healthRoutes.router);
+    this.app.use("/api", this.mainRouter.router);
   }
 
   private initializeErrorHandling(): void {

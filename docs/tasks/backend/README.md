@@ -31,7 +31,7 @@ Client screens are out of scope here. Verify with `curl` and a Socket.IO client.
 | 02 | [Run MongoDB and coturn locally](./02-run-mongodb-and-coturn.md) | Done |
 | 03 | [Connect the server to MongoDB](./03-connect-mongodb.md) | Done |
 | 04 | [Restrict CORS to the client origin](./04-restrict-cors-to-client-url.md) | Ready |
-| 05 | [Create a guest session](./05-create-guest-session.md) | Ready |
+| 05 | [Create a guest session](./05-create-guest-session.md) | Done |
 | 06 | [Require a known guest ID on REST](./06-require-guest-id-on-rest.md) | Ready |
 | 07 | [Persist meetings in MongoDB](./07-persist-meetings-in-mongodb.md) | Ready |
 | 08 | [Start the mediasoup worker](./08-start-mediasoup-worker.md) | Ready |
