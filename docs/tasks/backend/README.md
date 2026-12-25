@@ -32,7 +32,7 @@ Client screens are out of scope here. Verify with `curl` and a Socket.IO client.
 | 03 | [Connect the server to MongoDB](./03-connect-mongodb.md) | Done |
 | 04 | [Restrict CORS to the client origin](./04-restrict-cors-to-client-url.md) | Ready |
 | 05 | [Create a guest session](./05-create-guest-session.md) | Done |
-| 06 | [Require a known guest ID on REST](./06-require-guest-id-on-rest.md) | Ready |
+| 06 | [Require a known guest ID on REST](./06-require-guest-id-on-rest.md) | Done |
 | 07 | [Persist meetings in MongoDB](./07-persist-meetings-in-mongodb.md) | Ready |
 | 08 | [Start the mediasoup worker](./08-start-mediasoup-worker.md) | Ready |
 | 09 | [Create a meeting and its SFU router](./09-create-meeting-and-router.md) | Ready |
