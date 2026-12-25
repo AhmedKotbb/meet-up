@@ -2,7 +2,7 @@
 
 ## What
 
-Meetings need a durable record. After this task, the server has a Mongoose model for the `meetings` collection with the fields in the [TRD index](../../trds/README.md). Closed and expired documents stay in MongoDB. `meetingId` values are never reused.
+Meetings need a durable record. After this task, the server has a Mongoose model for the `meetings` collection with the fields in the [TRD index](../../trds/README.md). Closed and expired documents stay in MongoDB. `meetingCode` values are never reused.
 
 No HTTP route is added in this task.
 
@@ -13,7 +13,7 @@ Create, lookup, unused expiry, grace, and restart recovery all need the same doc
 ## How
 
 1. Add a new Meeting model with:
-   - `meetingId`: string, UUID, unique
+   - `meetingCode`: string, unique, canonical form `abc-defg-hij`
    - `status`: `created`, `occupied`, `grace`, `closed`, or `expired`
    - `createdAt`
    - `unusedExpiresAt`
@@ -22,7 +22,7 @@ Create, lookup, unused expiry, grace, and restart recovery all need the same doc
    - `graceExpiresAt`: date or null
    - `endedAt`: date or null
    - `activeScreenShareGuestId`: string or null
-2. Add a unique index on `meetingId`.
+2. Add a unique index on `meetingCode`.
 3. Do not store lobby or call participants in MongoDB. Live presence stays in memory.
 4. Do not delete closed or expired documents.
 
@@ -30,7 +30,7 @@ Verification:
 
 - The server starts with the model loaded.
 - A manually inserted meeting document can be read back from the `meetings` collection.
-- A second insert with the same `meetingId` fails.
+- A second insert with the same `meetingCode` fails.
 
 ## Open questions
 

@@ -12,7 +12,7 @@ The product requires a lobby before the call. The server must know who is waitin
 
 ## How
 
-1. Handle `lobby:join` with payload `{ meetingId, displayName }`.
+1. Handle `lobby:join` with payload `{ meetingCode, displayName }`.
 2. `displayName` may be empty at first lobby entry.
 3. If the guest ID is invalid, ack `{ ok: false, error: "invalid_guest" }`.
 4. If the meeting does not exist, ack `{ ok: false, error: "not_found" }`.

@@ -14,7 +14,7 @@ Define how the client starts a guest session and how the home screen routes a us
 - Home has two actions: Create meeting, Join meeting.
 - Create meeting calls the create flow in [02 Create meeting](./02-create-meeting.md).
 - Join meeting navigates to `/join`, specified in [03 Join meeting](./03-join-meeting.md).
-- `/meet/:meetingId` does not render Home. It starts join.
+- `/meet/:meetingCode` does not render Home. It starts join.
 
 ### Guest session
 
@@ -50,7 +50,7 @@ The server stores issued guest IDs in memory for the process lifetime. A guest I
 ## Constraints
 
 - Home is available without an account.
-- Opening `{CLIENT_URL}/meet/{meetingId}` must not land on `/`.
+- Opening `{CLIENT_URL}/meet/{meetingCode}` must not land on `/`.
 
 ## Open questions
 

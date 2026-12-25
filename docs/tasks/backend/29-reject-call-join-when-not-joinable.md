@@ -10,7 +10,7 @@ If a meeting closes or expires while a guest is still in the lobby, Join cannot 
 
 ## How
 
-1. On `call:join`, load the meeting by `meetingId`.
+1. On `call:join`, load the meeting by `meetingCode`.
 2. Fail if the ID is invalid, the meeting is missing, or status is `closed` or `expired`.
 3. Allow join only for `created`, `occupied`, and `grace`.
 4. Do not move the guest to `in_call` on failure.

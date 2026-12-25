@@ -6,15 +6,15 @@ If the call is still empty when the 5-minute grace period ends, the meeting clos
 
 ## Why
 
-The product closes the link after grace. The same meeting ID must keep failing lookup.
+The product closes the link after grace. The same meeting code must keep failing lookup.
 
 ## How
 
 1. When the grace timer fires, reload the meeting.
 2. If status is still `grace` and no guest is `in_call`, set `status` to `closed` and `endedAt` to now.
 3. If someone joined the call during grace, do nothing.
-4. After close, `GET /api/meetings/:meetingId` returns `409`.
-5. `closed` is terminal. Do not reuse the `meetingId`.
+4. After close, `GET /api/meetings/:meetingCode` returns `409`.
+5. `closed` is terminal. Do not reuse the `meetingCode`.
 6. Keep the closed document in MongoDB.
 7. Close mediasoup resources in task 28.
 

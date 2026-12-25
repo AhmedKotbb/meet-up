@@ -13,7 +13,7 @@ This is the first SFU signaling step after call join.
 ## How
 
 1. On successful `call:join`, return `rtpCapabilities` and `iceServers` as specified in task 16.
-2. Handle `media:rtp-capabilities` with `{ "meetingId": "uuid" }` for an in-call guest who needs those values again.
+2. Handle `media:rtp-capabilities` with `{ "meetingCode": "abc-defg-hij" }` for an in-call guest who needs those values again.
 3. Ack `{ "ok": true, "rtpCapabilities": {}, "iceServers": [] }`.
 4. Build ICE servers from `STUN_URLS`, `TURN_URLS`, `TURN_USERNAME`, and `TURN_CREDENTIAL`.
 5. Reject media signaling from a guest who is not `in_call` in that meeting with `{ "ok": false, "error": "not_in_call" }`.

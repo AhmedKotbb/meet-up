@@ -16,7 +16,7 @@ This is the receive half of the SFU. Without consume, a participant can publish 
 
 ```json
 {
-  "meetingId": "uuid",
+  "meetingCode": "abc-defg-hij",
   "transportId": "recv-transport-id",
   "producerId": "producer-id",
   "rtpCapabilities": {}
@@ -36,7 +36,7 @@ This is the receive half of the SFU. Without consume, a participant can publish 
 }
 ```
 
-6. Handle `media:resume-consumer` with `{ "meetingId": "uuid", "consumerId": "consumer-id" }` and resume that consumer. Ack `{ "ok": true }`.
+6. Handle `media:resume-consumer` with `{ "meetingCode": "abc-defg-hij", "consumerId": "consumer-id" }` and resume that consumer. Ack `{ "ok": true }`.
 7. A guest does not consume their own producer.
 8. Reject consume if the requester is not `in_call` in the same meeting.
 9. When `media:producer-closed` arrives, the consumer for that producer is no longer usable.

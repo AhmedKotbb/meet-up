@@ -4,14 +4,14 @@ import type { SurfaceTone } from '../ui/tone'
 
 type MeetingIdentityProps = {
   meetingUrl: string
-  meetingId: string
+  meetingCode: string
   tone?: SurfaceTone
   className?: string
 }
 
 export function MeetingIdentity({
   meetingUrl,
-  meetingId,
+  meetingCode,
   tone = 'page',
   className,
 }: MeetingIdentityProps) {
@@ -21,7 +21,7 @@ export function MeetingIdentity({
       className={cn('flex w-full flex-col gap-4', className)}
     >
       <CopyField label="Meeting link" value={meetingUrl} tone={tone} />
-      <CopyField label="Meeting ID" value={meetingId} tone={tone} />
+      <CopyField label="Meeting code" value={meetingCode} tone={tone} />
     </div>
   )
 }

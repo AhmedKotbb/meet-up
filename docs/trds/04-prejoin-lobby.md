@@ -4,15 +4,15 @@ PRD: [04 Pre-join lobby](../prds/04-prejoin-lobby.md)
 
 ## Purpose
 
-Collect a display name, preview and toggle camera and microphone, show the meeting link and ID, and enter the call only when the user chooses Join.
+Collect a display name, preview and toggle camera and microphone, show the meeting link and code, and enter the call only when the user chooses Join.
 
 ## Client
 
-Route: `/meetings/:meetingId/lobby`
+Route: `/meetings/:meetingCode/lobby`
 
 On enter:
 
-1. Confirm the meeting is still joinable with `GET /api/meetings/:meetingId`.
+1. Confirm the meeting is still joinable with `GET /api/meetings/:meetingCode`.
 2. Connect Socket.IO with the session `guestId`.
 3. Emit `lobby:join`.
 4. Request camera and microphone with `getUserMedia` when the user turns a device on. Initial state is camera off and microphone muted.
@@ -25,10 +25,10 @@ Lobby controls:
 - Camera on/off
 - Microphone mute/unmute
 - Copy meeting link
-- Copy meeting ID
+- Copy meeting code
 - Join
 
-Join is disabled until the display name is valid. Choosing Join emits `call:join` and, on success, navigates to `/meetings/:meetingId/call`.
+Join is disabled until the display name is valid. Choosing Join emits `call:join` and, on success, navigates to `/meetings/:meetingCode/call`.
 
 If the meeting closes or expires while the user is in the lobby, Join fails. The client shows an error and returns the user to `/join`.
 
@@ -48,7 +48,7 @@ Client payload:
 
 ```json
 {
-  "meetingId": "uuid",
+  "meetingCode": "abc-defg-hij",
   "displayName": "string"
 }
 ```
@@ -65,7 +65,7 @@ Client payload:
 
 ```json
 {
-  "meetingId": "uuid",
+  "meetingCode": "abc-defg-hij",
   "displayName": "string",
   "cameraOn": false,
   "micOn": false

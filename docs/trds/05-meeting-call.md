@@ -8,7 +8,7 @@ Run the real-time call after lobby Join: microphone audio, camera video, screen 
 
 ## Client
 
-Route: `/meetings/:meetingId/call`
+Route: `/meetings/:meetingCode/call`
 
 The call screen:
 
@@ -28,12 +28,12 @@ If camera or microphone permission was denied, the participant stays in the call
 
 Screen share uses `getDisplayMedia({ video: true, audio: true })`. If the browser does not provide shared audio, screen video still proceeds.
 
-Leave, tab close, network loss, and browser crash all end that participant's call presence. After an intentional Leave, the client navigates to `/meetings/:meetingId/ended`.
+Leave, tab close, network loss, and browser crash all end that participant's call presence. After an intentional Leave, the client navigates to `/meetings/:meetingCode/ended`.
 
 Ended screen:
 
 - Go home: navigate to `/`
-- Rejoin, if `GET /api/meetings/:meetingId` is still joinable: navigate to the lobby
+- Rejoin, if `GET /api/meetings/:meetingCode` is still joinable: navigate to the lobby
 
 ## Media architecture
 
@@ -58,7 +58,7 @@ Client payload:
 
 ```json
 {
-  "meetingId": "uuid",
+  "meetingCode": "abc-defg-hij",
   "displayName": "string",
   "cameraOn": false,
   "micOn": false
@@ -91,7 +91,7 @@ Client payload:
 
 ```json
 {
-  "meetingId": "uuid",
+  "meetingCode": "abc-defg-hij",
   "cameraOn": false,
   "micOn": false
 }
@@ -127,7 +127,7 @@ Server event with the current `in_call` list:
 
 ```json
 {
-  "meetingId": "uuid",
+  "meetingCode": "abc-defg-hij",
   "participants": [
     {
       "guestId": "uuid",

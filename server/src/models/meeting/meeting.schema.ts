@@ -1,8 +1,9 @@
 import { Schema, model } from "mongoose";
+import { isCanonicalMeetingCode } from "../../common/meeting-code";
 import { MEETING_STATUSES, MeetingStatus } from "../../common/meeting-statuses";
 
 export interface Meeting {
-  meetingId: string;
+  meetingCode: string;
   status: MeetingStatus;
   createdAt: Date;
   unusedExpiresAt: Date;
@@ -18,11 +19,14 @@ const UUID_PATTERN =
 
 const meetingSchema = new Schema<Meeting>(
   {
-    meetingId: {
+    meetingCode: {
       type: String,
       required: true,
       unique: true,
-      match: UUID_PATTERN,
+      validate: {
+        validator: isCanonicalMeetingCode,
+        message: "meetingCode must use the form abc-defg-hij",
+      },
     },
     status: {
       type: String,

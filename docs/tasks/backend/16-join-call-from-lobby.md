@@ -12,7 +12,7 @@ Only people in the call count as being in the meeting. The first successful `cal
 
 ## How
 
-1. Handle `call:join` with `{ meetingId, displayName, cameraOn, micOn }` only from a guest who is already `lobby` in that meeting.
+1. Handle `call:join` with `{ meetingCode, displayName, cameraOn, micOn }` only from a guest who is already `lobby` in that meeting.
 2. Trim `displayName`. Reject the join if the trimmed length is not 1 to 50.
 3. Reject if the meeting is `closed` or `expired`. Task 29 covers the full not-joinable cases.
 4. Reject if this `guestId` is already in the lobby or call of a different meeting.

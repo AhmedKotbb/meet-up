@@ -12,7 +12,7 @@ Leave must free SFU resources and start grace when the call becomes empty. Other
 
 ## How
 
-1. Handle `call:leave` from an `in_call` guest with `{ "meetingId": "uuid" }`.
+1. Handle `call:leave` from an `in_call` guest with `{ "meetingCode": "abc-defg-hij" }`.
 2. Close that guest's consumers, producers, send transport, and receive transport.
 3. Emit `media:producer-closed` for each closed producer.
 4. If that guest was the active screen sharer, clear `activeScreenShareGuestId`.

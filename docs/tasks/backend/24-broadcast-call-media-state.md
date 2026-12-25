@@ -10,7 +10,7 @@ Participants can mute, unmute, turn camera on, and turn camera off during the ca
 
 ## How
 
-1. Handle `call:media-state` with `{ meetingId, cameraOn, micOn }` from an `in_call` guest.
+1. Handle `call:media-state` with `{ meetingCode, cameraOn, micOn }` from an `in_call` guest.
 2. Update that guest's in-memory `cameraOn` and `micOn`.
 3. If `micOn` is `false` and a `mic` producer exists, pause it. If `micOn` is `true`, resume it.
 4. If `cameraOn` is `false` and a `camera` producer exists, pause it. If `cameraOn` is `true`, resume it.
@@ -19,7 +19,7 @@ Participants can mute, unmute, turn camera on, and turn camera off during the ca
 
 ```json
 {
-  "meetingId": "uuid",
+  "meetingCode": "abc-defg-hij",
   "participants": [
     {
       "guestId": "uuid",

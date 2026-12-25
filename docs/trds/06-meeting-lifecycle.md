@@ -35,22 +35,22 @@ If the process restarts, live sockets drop. Any meeting that was `occupied` is t
 4. When the last `in_call` guest leaves, disconnects, or is dropped, set status `grace`, `graceStartedAt` now, `graceExpiresAt` now plus 5 minutes.
 5. If `graceExpiresAt` is reached and the call is still empty, set status `closed` and `endedAt`.
 6. If `unusedExpiresAt` is reached and `firstCallJoinedAt` is still `null`, set status `expired` and `endedAt`.
-7. `closed` and `expired` are terminal. The same `meetingId` cannot be joined again.
+7. `closed` and `expired` are terminal. The same `meetingCode` cannot be joined again.
 
 ## Join and lookup effects
 
-- `GET /api/meetings/:meetingId` returns success for `created`, `occupied`, and `grace`
+- `GET /api/meetings/:meetingCode` returns success for `created`, `occupied`, and `grace`
 - The same lookup returns `409` for `closed` or `expired`
-- Unknown IDs return `404`
+- Unknown codes return `404`
 - Lobby `call:join` uses the same joinable check
 - If a meeting closes or expires while a guest is in the lobby, `call:join` fails
 - If a meeting closes or expires while a guest is on the ended screen, rejoin lookup fails and Rejoin is unavailable
 
 ## Persistence
 
-Meeting documents remain in MongoDB after `closed` or `expired` so the same URL, link, and ID keep failing.
+Meeting documents remain in MongoDB after `closed` or `expired` so the same URL, link, and code keep failing.
 
-Live participant state stays in memory. It is not the source of truth for closed or expired IDs.
+Live participant state stays in memory. It is not the source of truth for closed or expired codes.
 
 ## mediasoup cleanup
 

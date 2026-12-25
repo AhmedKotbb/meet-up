@@ -16,7 +16,7 @@ Lobby presence does not cancel unused expiry.
 2. When the timer fires, reload the meeting. If `firstCallJoinedAt` is still `null` and status is `created`, set `status` to `expired` and `endedAt` to now.
 3. If the first call join has already happened, do nothing.
 4. People in the lobby do not cancel this timer.
-5. After expiry, `GET /api/meetings/:meetingId` returns `409`.
+5. After expiry, `GET /api/meetings/:meetingCode` returns `409`.
 6. Close the meeting router in task 28. This task owns the status change.
 7. Keep the expired document in MongoDB.
 

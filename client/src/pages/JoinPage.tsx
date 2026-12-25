@@ -12,7 +12,7 @@ export function JoinPage() {
     const trimmed = value.trim()
 
     if (!trimmed) {
-      setError('Enter a meeting link or meeting ID.')
+      setError('Enter a meeting link or meeting code.')
       return
     }
 
@@ -27,12 +27,12 @@ export function JoinPage() {
           Join a meeting
         </h1>
         <p className="mt-3 font-normal text-text-muted">
-          Paste a meeting link or meeting ID to continue.
+          Paste a meeting link or meeting code to continue.
         </p>
         <form className="mt-8 flex flex-col gap-5" onSubmit={handleSubmit}>
           <TextField
-            label="Meeting link or ID"
-            placeholder="Paste a meeting link or ID"
+            label="Meeting link or code"
+            placeholder="Paste a meeting link or code"
             value={value}
             onChange={(event) => {
               setValue(event.target.value)

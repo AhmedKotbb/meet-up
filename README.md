@@ -1,6 +1,6 @@
 # Meet Up
 
-Meet Up is a real-time video calling web app. A guest can create a meeting or join one with a meeting URL, a pasted link, or a meeting ID. People in a call can use microphone audio, camera video, and screen share. There is no sign-up or login.
+Meet Up is a real-time video calling web app. A guest can create a meeting or join one with a meeting URL, a pasted link, or a meeting code. People in a call can use microphone audio, camera video, and screen share. There is no sign-up or login.
 
 ## Current status
 

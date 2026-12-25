@@ -7,7 +7,7 @@ These Technical Requirements Documents translate the [PRDs](../prds/README.md) i
 | ID | Document | PRD | Summary |
 | --- | --- | --- | --- |
 | 01 | [Home](./01-home.md) | [01 Home](../prds/01-home.md) | Client routes, guest session, home entry |
-| 02 | [Create meeting](./02-create-meeting.md) | [02 Create meeting](../prds/02-create-meeting.md) | Create API, meeting ID, meeting URL |
+| 02 | [Create meeting](./02-create-meeting.md) | [02 Create meeting](../prds/02-create-meeting.md) | Create API, meeting code, meeting URL |
 | 03 | [Join meeting](./03-join-meeting.md) | [03 Join meeting](../prds/03-join-meeting.md) | URL join, paste join, lookup API |
 | 04 | [Pre-join lobby](./04-prejoin-lobby.md) | [04 Pre-join lobby](../prds/04-prejoin-lobby.md) | Display name, device preview, lobby presence |
 | 05 | [Meeting call](./05-meeting-call.md) | [05 Meeting call](../prds/05-meeting-call.md) | mediasoup media, Socket.IO signaling, screen share |
@@ -59,8 +59,8 @@ Signaling path: Socket.IO carries lobby and call presence, mediasoup transport a
 | NAT traversal | STUN plus TURN, provided by self-hosted coturn |
 | Database | MongoDB |
 | Data access | Mongoose |
-| Meeting ID | UUID |
-| Meeting URL | `{CLIENT_URL}/meet/{meetingId}` |
+| Meeting code | 10 lowercase letters, stored and shown as `abc-defg-hij` |
+| Meeting URL | `{CLIENT_URL}/meet/{meetingCode}` |
 | Guest identity | Server-issued guest ID stored in the browser for that session |
 | Browsers | Latest Chrome, Firefox, and Safari |
 
@@ -72,7 +72,7 @@ Collection: `meetings`
 
 | Field | Type | Notes |
 | --- | --- | --- |
-| `meetingId` | string | UUID. Unique. Used in the URL, link, and ID join paths |
+| `meetingCode` | string | Unique public code in the form `abc-defg-hij`. Used in the URL, link, and code join paths |
 | `status` | string | `created`, `occupied`, `grace`, `closed`, or `expired` |
 | `createdAt` | date | Set on create |
 | `unusedExpiresAt` | date | `createdAt` plus 1 hour |
@@ -82,7 +82,7 @@ Collection: `meetings`
 | `endedAt` | date or null | Set when the meeting becomes `closed` or `expired` |
 | `activeScreenShareGuestId` | string or null | Current screen sharer, if any |
 
-Closed and expired meeting documents stay in MongoDB. Their `meetingId` values are not reused.
+Closed and expired meeting documents stay in MongoDB. Their `meetingCode` values are not reused.
 
 ### Live participant state
 
@@ -91,7 +91,7 @@ Lobby and call presence live in server memory, not MongoDB. A process restart dr
 | Field | Type | Notes |
 | --- | --- | --- |
 | `guestId` | string | Server-issued guest ID |
-| `meetingId` | string | Meeting UUID |
+| `meetingCode` | string | Meeting code |
 | `displayName` | string | Trimmed, 1 to 50 characters |
 | `state` | string | `lobby` or `in_call` |
 | `socketId` | string | Current Socket.IO connection |
@@ -151,12 +151,12 @@ Event names and payloads are specified in the feature TRDs.
 | Path | Screen |
 | --- | --- |
 | `/` | Home |
-| `/join` | Paste a meeting link or meeting ID |
-| `/meetings/:meetingId/created` | Show the new meeting link and ID |
-| `/meet/:meetingId` | Open meeting URL and start join |
-| `/meetings/:meetingId/lobby` | Pre-join lobby |
-| `/meetings/:meetingId/call` | Meeting call |
-| `/meetings/:meetingId/ended` | Meeting ended |
+| `/join` | Paste a meeting link or meeting code |
+| `/meetings/:meetingCode/created` | Show the new meeting link and code |
+| `/meet/:meetingCode` | Open meeting URL and start join |
+| `/meetings/:meetingCode/lobby` | Pre-join lobby |
+| `/meetings/:meetingCode/call` | Meeting call |
+| `/meetings/:meetingCode/ended` | Meeting ended |
 
 ## Configuration
 

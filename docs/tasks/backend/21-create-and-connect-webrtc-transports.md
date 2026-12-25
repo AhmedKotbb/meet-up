@@ -15,7 +15,7 @@ mediasoup does not accept microphone, camera, or screen media until a WebRTC tra
 1. Handle `media:create-transport` for an in-call guest:
 
 ```json
-{ "meetingId": "uuid", "direction": "send" }
+{ "meetingCode": "abc-defg-hij", "direction": "send" }
 ```
 
 `direction` is `send` or `recv`.
@@ -39,7 +39,7 @@ mediasoup does not accept microphone, camera, or screen media until a WebRTC tra
 
 ```json
 {
-  "meetingId": "uuid",
+  "meetingCode": "abc-defg-hij",
   "transportId": "transport-id",
   "dtlsParameters": {}
 }

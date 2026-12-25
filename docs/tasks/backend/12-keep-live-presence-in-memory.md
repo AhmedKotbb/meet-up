@@ -12,10 +12,10 @@ Occupancy, participant lists, and disconnect handling all need one place to answ
 
 ## How
 
-1. Add an in-memory participant store keyed so a guest can be found by `guestId` and listed by `meetingId`.
+1. Add an in-memory participant store keyed so a guest can be found by `guestId` and listed by `meetingCode`.
 2. Each record stores:
    - `guestId`
-   - `meetingId`
+   - `meetingCode`
    - `displayName`
    - `state`: `lobby` or `in_call`
    - `socketId`

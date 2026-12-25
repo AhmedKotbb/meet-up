@@ -10,16 +10,16 @@ Only one person can share a screen at a time. If a second person starts sharing,
 
 ## How
 
-1. Handle `screen:start` from an in-call guest with `{ "meetingId": "uuid" }`. Ack `{ "ok": true }` on success.
+1. Handle `screen:start` from an in-call guest with `{ "meetingCode": "abc-defg-hij" }`. Ack `{ "ok": true }` on success.
 2. If another guest is sharing:
    - close that guest's `screen-video` and `screen-audio` producers
    - emit `media:producer-closed` for those producers
-   - emit `screen:replaced` to the previous sharer with `{ "meetingId": "uuid" }`
+   - emit `screen:replaced` to the previous sharer with `{ "meetingCode": "abc-defg-hij" }`
    - set that guest's `sharingScreen` to `false`
 3. Set `activeScreenShareGuestId` to the new sharer, in memory and on the meeting document.
 4. Set the new sharer's `sharingScreen` to `true`.
 5. Allow `screen-video` and `screen-audio` produce only for the active sharer.
-6. Handle `screen:stop` from the current sharer with `{ "meetingId": "uuid" }`. Close screen producers, emit `media:producer-closed`, clear `activeScreenShareGuestId`, and ack `{ "ok": true }`.
+6. Handle `screen:stop` from the current sharer with `{ "meetingCode": "abc-defg-hij" }`. Close screen producers, emit `media:producer-closed`, clear `activeScreenShareGuestId`, and ack `{ "ok": true }`.
 7. Broadcast `call:participants` after start, replace, and stop.
 8. Learning note: replacement is an SFU rule. The server stops forwarding the old screen producers, then accepts the new ones. Browsers do not negotiate this with each other.
 

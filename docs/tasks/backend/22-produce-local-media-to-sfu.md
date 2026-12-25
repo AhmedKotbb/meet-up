@@ -14,7 +14,7 @@ The SFU can forward only media that a participant has produced. Other participan
 
 ```json
 {
-  "meetingId": "uuid",
+  "meetingCode": "abc-defg-hij",
   "transportId": "transport-id",
   "kind": "audio",
   "rtpParameters": {},
@@ -31,7 +31,7 @@ The SFU can forward only media that a participant has produced. Other participan
 
 ```json
 {
-  "meetingId": "uuid",
+  "meetingCode": "abc-defg-hij",
   "producerId": "producer-id",
   "guestId": "uuid",
   "kind": "audio",
@@ -43,7 +43,7 @@ The SFU can forward only media that a participant has produced. Other participan
 
 ```json
 {
-  "meetingId": "uuid",
+  "meetingCode": "abc-defg-hij",
   "producerId": "producer-id",
   "guestId": "uuid"
 }

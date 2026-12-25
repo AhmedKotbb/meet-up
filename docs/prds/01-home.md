@@ -11,7 +11,7 @@ Guests. No sign-up or login is required.
 ## Goals
 
 - Let a first-time user start a meeting immediately.
-- Let a user begin joining a meeting with a link or meeting ID.
+- Let a user begin joining a meeting with a link or meeting code.
 - Let a user who opens a meeting URL start joining that meeting.
 
 ## Requirements

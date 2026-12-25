@@ -12,7 +12,7 @@ Join-to-call still happens in a later task. Display name is required only when j
 
 ## How
 
-1. Handle `lobby:update` with payload `{ meetingId, displayName, cameraOn, micOn }`.
+1. Handle `lobby:update` with payload `{ meetingCode, displayName, cameraOn, micOn }`.
 2. Accept the event only from a guest whose current presence is `lobby` in that meeting.
 3. Trim `displayName`. Empty is still allowed in the lobby. If a non-empty name is sent, store it only when the trimmed length is 1 to 50. Duplicate names in one meeting are allowed.
 4. Store `cameraOn` and `micOn` as booleans.
